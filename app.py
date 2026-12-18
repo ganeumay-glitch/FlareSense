@@ -24,7 +24,15 @@ RED = "#FF6B57"
 st.markdown(f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
-:root {{ color-scheme: dark; }}
+:root {{ color-scheme: dark !important; }}
+html, body, [data-testid="stAppViewContainer"], [data-testid="stApp"] {{ color-scheme: dark !important; background-color:{BG} !important; color:{TEXT} !important; }}
+[data-testid="stAppViewContainer"] > .main {{ background:transparent !important; }}
+[data-testid="stHeader"], [data-testid="stToolbar"] {{ background:rgba(8,19,15,.96) !important; color:{TEXT} !important; }}
+[data-testid="stSidebar"], [data-testid="stSidebar"] > div {{ background:#0B1912 !important; color:{TEXT} !important; }}
+[data-testid="stMetric"], [data-testid="stAlert"], [data-testid="stExpander"], [data-testid="stVerticalBlockBorderWrapper"] {{ background-color:{PANEL} !important; color:{TEXT} !important; }}
+[data-baseweb="select"] > div, [data-baseweb="input"] > div, [data-baseweb="textarea"] > div {{ background-color:{PANEL2} !important; color:{TEXT} !important; border-color:{LINE} !important; }}
+input, textarea {{ color:{TEXT} !important; background-color:{PANEL2} !important; }}
+label, p, span, div {{ scrollbar-color:#45664B {BG}; }}
 html, body, [class*="css"] {{ font-family:'DM Sans',sans-serif; }}
 .stApp {{ background:radial-gradient(ellipse at 78% 0%,#183326 0%,{BG} 48%); color:{TEXT}; }}
 [data-testid="stHeader"] {{ background:rgba(8,19,15,.88); }}
