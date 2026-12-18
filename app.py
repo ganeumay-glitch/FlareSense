@@ -231,7 +231,7 @@ if page == "Overview":
     with left:
         st.markdown("### Global fire activity")
         center = [4, 115] if len(filtered) > 30 else [lat, lon]
-        fmap = folium.Map(location=center, zoom_start=3 if len(filtered) > 30 else 5, tiles="OpenStreetMap", control_scale=True)
+        fmap = folium.Map(location=center, zoom_start=3 if len(filtered) > 30 else 5, tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", attr="Tiles © Esri", control_scale=True)
         for row in filtered.head(3000).itertuples():
             color = map_color(row.confidence)
             folium.CircleMarker([row.latitude, row.longitude], radius=5 if row.frp >= 10 else 3.5, color=color, fill=True, fill_color=color, fill_opacity=.88, weight=1, tooltip=f"#{row.detection_id} · {row.confidence} · {row.frp:.1f} MW").add_to(fmap)
@@ -275,7 +275,7 @@ elif page == "Fire map":
         st.info("No detections match your search.")
     else:
         map_center = [lat, lon]
-        fmap = folium.Map(location=map_center, zoom_start=5, tiles="OpenStreetMap", control_scale=True)
+        fmap = folium.Map(location=map_center, zoom_start=5, tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", attr="Tiles © Esri", control_scale=True)
         for row in view.head(4000).itertuples():
             folium.CircleMarker([row.latitude, row.longitude], radius=5 if row.frp >= 10 else 3, color=map_color(row.confidence), fill=True, fill_color=map_color(row.confidence), fill_opacity=.85, tooltip=f"#{row.detection_id} · {row.confidence} · {row.frp:.1f} MW").add_to(fmap)
         folium.Marker(map_center, tooltip="Currently selected", icon=folium.Icon(color="orange", icon="fire", prefix="fa")).add_to(fmap)
